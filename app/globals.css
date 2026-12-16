@@ -1,0 +1,493 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens: serene warm "sacred manuscript paper desk" adapted from the
+ * reference portfolio. Warm ivory graph paper for light chapters, deep obsidian
+ * charcoal ink for contemplative timeline chapters, muted saffron-terracotta
+ * and sandalwood gold accents. Montserrat Bold for display headings, Noto Serif
+ * & Noto Sans Devanagari for reverent Hindi/Sanskrit texts, and DM Mono for
+ * archival indices and micro-labels.
+ */
+@theme {
+  --color-ink: #0f0e0d;
+  --color-ink-2: #161412;
+  --color-night: #080807;
+  --color-services: #121110;
+
+  --color-paper: #f2ede6;
+  --color-paper-warm: #ebe3d6;
+  --color-paper-grey: #dfd9cf;
+  --color-cream: #f7f3ec;
+
+  --color-text: #161513;
+  --color-body: #4c4741;
+  --color-muted: #6f6a63;
+  --color-rule: #b5aca2;
+  --color-rule-soft: #cdc5bc;
+
+  --color-btn: #211f1d;
+  --color-btn-hover: #33302c;
+  --color-key: #f5f0e7;
+  --color-key-ink: #211f1d;
+
+  --color-saffron: #b8522a;
+  --color-gold: #c89652;
+  --color-sage: #4d7760;
+  --color-focus: #8f4726;
+
+  --color-menu-1: #f2ede6;
+  --color-menu-2: #dfc39f;
+  --color-menu-3: #e3a88d;
+  --color-menu-4: #c7d4c0;
+
+  /* Full top menu needs about 1340px (the scroll pill grows to 251px at "Moksha Marg"). Below this width the hamburger menu is used. Keep in sync with the matchMedia query in Navbar.tsx. */
+  --breakpoint-menu: 84rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-noto-sans-devanagari), "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif-dev: var(--font-noto-serif-devanagari), Georgia, serif;
+  --font-display: var(--font-montserrat), var(--font-noto-sans-devanagari), Montserrat, sans-serif;
+  --font-mono: var(--font-dm-mono), "DM Mono", ui-monospace, monospace;
+}
+
+:root {
+  --page-gutter: clamp(1rem, 3vw, 3.75rem);
+  --page-edge: calc(var(--page-gutter) + max(0px, (100% - 2 * var(--page-gutter) - 110rem) / 2));
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  background-color: var(--color-paper-grey);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* A pasted web address has no spaces to break at and used to run past the edge of a phone
+     (and was cut off). This lets a word wrap only when it is wider than its box. */
+  overflow-wrap: break-word;
+}
+
+section {
+  position: relative;
+}
+
+::selection {
+  background-color: #b8522a;
+  color: #f7f3ec;
+}
+
+:focus-visible {
+  outline: 2px solid #b8522a;
+  outline-offset: 4px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.on-dark :focus-visible {
+  outline-color: #dfc39f;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #121110;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #46413b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6a6258;
+}
+
+/* ------------------------------------------------------------------------ */
+/* Paper textures                                                            */
+/* ------------------------------------------------------------------------ */
+
+.paper-grid {
+  background-color: #f2ede6;
+  background-image:
+    linear-gradient(#3b332b1c 0.0625rem, transparent 0.0625rem),
+    linear-gradient(90deg, #3b332b1c 0.0625rem, transparent 0.0625rem);
+  background-size: 2.75rem 2.75rem;
+}
+
+.paper-grid-soft {
+  background-color: #f2ede6;
+  background-image:
+    linear-gradient(#1f1a160c 0.0625rem, transparent 0.0625rem),
+    linear-gradient(90deg, #1f1a160c 0.0625rem, transparent 0.0625rem);
+  background-size: 2.75rem 2.75rem;
+}
+
+.ink-grid {
+  background-color: #121110;
+  background-image:
+    linear-gradient(#f2ede60a 0.0625rem, transparent 0.0625rem),
+    linear-gradient(90deg, #f2ede60a 0.0625rem, transparent 0.0625rem);
+  background-size: 2.75rem 2.75rem;
+}
+
+/* ------------------------------------------------------------------------ */
+/* Typography & Sacred Verse                                                 */
+/* ------------------------------------------------------------------------ */
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.dev-serif {
+  font-family: var(--font-serif-dev);
+}
+
+/* ------------------------------------------------------------------------ */
+/* Entrance Animations                                                       */
+/* ------------------------------------------------------------------------ */
+
+@keyframes lineRise {
+  from {
+    transform: translate3d(0, 112%, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.mask-line > .mask-inner {
+  display: block;
+  animation: lineRise 0.9s var(--ease-premium) both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal-up {
+  animation: revealUp 0.72s var(--ease-premium) both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes stickerDock {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0) rotate(calc(var(--tilt, 0deg) * 2.1));
+  }
+  to {
+    opacity: 1;
+    transform: rotate(var(--tilt, 0deg));
+  }
+}
+
+.sticker {
+  animation: stickerDock 0.85s var(--ease-premium) both;
+  animation-delay: var(--d, 0s);
+  transform: rotate(var(--tilt, 0deg));
+  filter: drop-shadow(0 0.75rem 0.75rem rgba(38, 28, 19, 0.16));
+}
+/*
+ * Hero photo in the bottom-left corner (1280px and wider). It takes all the free room beside the
+ * centred text without touching it. The widest centred element is the button row (about 662px)
+ * or the headline (about 41.7% of the width, stopping at about 810px once its font hits the
+ * 10.2rem cap). 28px covers the gap and the tilt. The height cap keeps it clear of the stat
+ * card above it. Below 1280px the photo sits centred above the headline and sizes itself with
+ * utility classes.
+ */
+@layer base {
+  /*
+   * A grid with no explicit column count has one column that grows to fit its widest item, so a
+   * single long Hindi title pushed whole lists past the right edge of phones (the page then cut
+   * the text off). Give that implicit column a width it can shrink. Utilities such as
+   * grid-cols-2 and md:grid-cols-3 still take over.
+   */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* iPhones zoom into the page when a field with text under 16px is focused, and stay zoomed. */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+@media (min-width: 80rem) {
+  .hero-portrait {
+    width: clamp(
+      14rem,
+      min(calc((100% - max(662px, min(41.7%, 810px)) - 2 * var(--page-edge) - 28px) / 2.2), 46vh),
+      30rem
+    );
+  }
+}
+
+@keyframes cueNudge {
+  0% {
+    transform: translateY(-0.15rem);
+  }
+  50% {
+    transform: translateY(0.3rem);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.cue-arrow {
+  display: inline-block;
+  color: #b8522a;
+  animation: cueNudge 1.2s ease-in-out 2.1s 2 both;
+}
+
+/* ------------------------------------------------------------------------ */
+/* Signature Tactile Components (Split-Tab Button, Keycaps, Crop Marks)     */
+/* ------------------------------------------------------------------------ */
+
+.tab-btn {
+  position: relative;
+  display: inline-flex;
+  gap: 4px;
+  isolation: isolate;
+  min-height: 2.75rem;
+  color: #f7f3ec;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.tab-btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 1.5rem;
+  background: #211f1d;
+  transform: translateY(-50%);
+  transition: background 0.3s;
+}
+
+.tab-part {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1.05rem;
+  background: #211f1d;
+  border-radius: 9px;
+  transition: background 0.3s;
+}
+
+.word-window {
+  display: block;
+  height: 1.2em;
+  overflow: hidden;
+}
+
+.word-roll {
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 0.75, 0.2, 1);
+}
+
+.word-roll > span {
+  display: block;
+  height: 1.2em;
+  white-space: nowrap;
+}
+
+.tab-part:nth-child(2) .word-roll {
+  transition-delay: 45ms;
+}
+
+.tab-btn:focus-visible .word-roll {
+  transform: translateY(-50%);
+}
+
+@media (hover: hover) {
+  .tab-btn:hover .word-roll {
+    transform: translateY(-50%);
+  }
+
+  .tab-btn:hover .tab-part,
+  .tab-btn:hover::before {
+    background: #b8522a;
+  }
+}
+
+.tab-btn-light {
+  color: #161513;
+}
+
+.tab-btn-light::before,
+.tab-btn-light .tab-part {
+  background: #f2ede6;
+}
+
+@media (hover: hover) {
+  .tab-btn-light:hover .tab-part,
+  .tab-btn-light:hover::before {
+    background: #ffffff;
+  }
+}
+
+.social-key {
+  display: grid;
+  place-items: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  color: #211f1d;
+  background: #f5f0e7;
+  border: 1px solid #211f1d;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 1px #ffffffb0,
+    0 4px #211f1d,
+    0 6px 10px #211f1d14;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    box-shadow 0.25s,
+    translate 0.1s;
+}
+
+.social-key svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .social-key:hover {
+    color: #f7f3ec;
+    background: #211f1d;
+    box-shadow:
+      inset 0 1px #ffffff30,
+      0 3px #211f1d40;
+  }
+
+  .social-key:hover svg {
+    transform: translateY(-2px);
+  }
+}
+
+.social-key:active {
+  translate: 0 3px;
+  box-shadow:
+    inset 0 1px #ffffff30,
+    0 1px #211f1d;
+}
+
+.crop-frame {
+  position: relative;
+}
+
+.crop-frame::before,
+.crop-frame::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: clamp(1.35rem, 3.5vw, 2.75rem);
+  height: clamp(1.1rem, 2.8vw, 2.25rem);
+  border: 0 solid #161513;
+  pointer-events: none;
+}
+
+.crop-frame::before {
+  top: -0.4rem;
+  left: -0.4rem;
+  border-width: 0.125rem 0 0 0.125rem;
+}
+
+.crop-frame::after {
+  right: -0.4rem;
+  bottom: -0.4rem;
+  border-width: 0 0.125rem 0.125rem 0;
+}
+
+.on-dark .crop-frame::before,
+.on-dark .crop-frame::after {
+  border-color: #c89652;
+}
+
+.name-row {
+  color: #e4dfd6;
+  transition: color 0.4s;
+}
+
+.name-row:hover,
+.name-row:focus-within {
+  color: #ffffff;
+}
+
+.text-outline {
+  -webkit-text-stroke: 1px currentColor;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-outline:hover,
+.text-outline:focus-visible {
+  -webkit-text-fill-color: currentColor;
+}
+
+@media (forced-colors: active) {
+  .text-outline {
+    -webkit-text-stroke: 0;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-up,
+  .sticker,
+  .mask-line > .mask-inner,
+  .cue-arrow {
+    animation: none;
+  }
+
+  .sticker {
+    opacity: 1;
+  }
+}

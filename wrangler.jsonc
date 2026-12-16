@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  // The worker name becomes <name>.<your-subdomain>.workers.dev. It must match the service below.
+  "name": "samatva-sagarji-maharaj",
+  "compatibility_date": "2026-12-08",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // Self-reference binding used by OpenNext. The service name must match the worker name.
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "samatva-sagarji-maharaj"
+    }
+  ],
+  "images": {
+    // Makes next/image resize and convert pictures on Cloudflare.
+    // See https://opennext.js.org/cloudflare/howtos/image
+    "binding": "IMAGES"
+  }
+}
