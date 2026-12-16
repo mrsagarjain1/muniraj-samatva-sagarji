@@ -1,8 +1,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "main": ".open-next/worker.js",
-  // The worker name becomes <name>.<your-subdomain>.workers.dev. It must match the service below.
-  "name": "samatva-sagarji-maharaj",
+  // Must equal the name of the Worker in the Cloudflare dashboard. Workers Builds names a Worker after
+  // the GitHub repo (muniraj-samatva-sagarji). It also becomes <name>.<your-subdomain>.workers.dev.
+  "name": "muniraj-samatva-sagarji",
   "compatibility_date": "2026-12-08",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
@@ -11,9 +12,10 @@
   },
   "services": [
     {
-      // Self-reference binding used by OpenNext. The service name must match the worker name.
+      // Self-reference binding used by OpenNext. The service name must match "name" above.
+      // Workers Builds replaces "name" with the dashboard name but not this one, so keep both equal.
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "samatva-sagarji-maharaj"
+      "service": "muniraj-samatva-sagarji"
     }
   ],
   "images": {
