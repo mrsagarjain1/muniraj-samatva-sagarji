@@ -144,15 +144,22 @@ export default function HeroSection() {
           <span className="align-middle">{hero.badge}</span>
         </p>
 
-        <h1 className="display text-[clamp(2.55rem,8.4vw,10.2rem)] leading-[0.95] tracking-[-0.04em] text-text">
+        {/* Three lines, so the font is 0.77 times the old two-line size: the widest line ("Samatva Sagar")
+            is as wide as "The path of" was, and the portrait sizing in globals.css (.hero-portrait) still fits. */}
+        <h1 className="display text-[clamp(2.6rem,6.5vw,7.9rem)] leading-[0.95] tracking-[-0.04em] text-text">
           <span className="mask-line">
             <span className="mask-inner" style={delay(0.1)}>
               {hero.headline.line1}
-            </span>
+            </span>{" "}
           </span>
           <span className="mask-line">
             <span className="mask-inner text-saffron" style={delay(0.22)}>
               {hero.headline.line2}
+            </span>{" "}
+          </span>
+          <span className="mask-line">
+            <span className="mask-inner text-saffron" style={delay(0.34)}>
+              {hero.headline.line3}
             </span>
           </span>
         </h1>

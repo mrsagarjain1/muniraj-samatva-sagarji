@@ -102,9 +102,11 @@ export const sectionTitles: Record<string, string> = {
 
 export const hero = {
   badge: "श्रमण मुनि श्री 108 समत्व सागर जी महाराज · Yuva Shrut Samvahak",
+  /** The big home page headline, one entry per line. Read together it says his full name. */
   headline: {
     line1: "The path of",
-    line2: "Samatva.",
+    line2: "Samatva Sagar",
+    line3: "Ji Maharaj.",
   },
   hindiSubtitle: "अद्भुत जिनधर्म, एक उत्कृष्ट जीवन पद्धति",
   intro:

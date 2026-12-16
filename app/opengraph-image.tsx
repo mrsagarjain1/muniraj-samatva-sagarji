@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { metrics, site } from "./lib/content";
+import { hero, metrics, site } from "./lib/content";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -45,18 +45,20 @@ export default function OpenGraphImage() {
           <div
             style={{
               display: "flex",
-              gap: 18,
-              fontSize: 78,
+              flexDirection: "column",
+              fontSize: 74,
               fontWeight: 700,
-              lineHeight: 0.98,
+              lineHeight: 1,
               letterSpacing: "-0.04em",
             }}
           >
-            <span>The path of</span>
-            <span style={{ color: "#b8522a" }}>Samatva.</span>
+            <span>{hero.headline.line1}</span>
+            <span style={{ color: "#b8522a" }}>
+              {`${hero.headline.line2} ${hero.headline.line3}`}
+            </span>
           </div>
           <div style={{ fontSize: 30, color: "#4c4741" }}>
-            {site.saintName}
+            Digambar Jain muni · daily live pravachan
           </div>
         </div>
 

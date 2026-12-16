@@ -9,7 +9,7 @@ import { metadata as home } from "../page";
 import { metadata as samadhan } from "../samadhan/page";
 import { metadata as muniPage } from "../samatva-sagar-ji-maharaj/page";
 import sitemap from "../sitemap";
-import { muni, seo, site } from "./content";
+import { hero, muni, seo, site } from "./content";
 import {
   absoluteUrl,
   faqPageNode,
@@ -78,6 +78,11 @@ describe("page metadata", () => {
       // Without its own images a page's openGraph would lose the link preview picture.
       expect(p.metadata.openGraph?.images).toBeTruthy();
     }
+  });
+
+  it("says his full name in the big home page headline, not just Samatva", () => {
+    const { line1, line2, line3 } = hero.headline;
+    expect(`${line1} ${line2} ${line3}`).toBe("The path of Samatva Sagar Ji Maharaj.");
   });
 
   it("uses the same title for the home page as the site defaults", () => {
