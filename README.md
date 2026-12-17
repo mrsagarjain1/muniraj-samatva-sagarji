@@ -113,3 +113,4 @@ The site address is `site.url` in `app/lib/content.ts`. Every canonical address,
 ## Credits
 
 Developed by Sagar Jain, Agra ([mrsagarjain.com](https://mrsagarjain.com)). Text, photographs and recordings come from the Wonderful Jainism portal and belong to their owners. This repository holds the website code and the listings extracted for it.
+Invited Tanmay Jain.
